@@ -73,7 +73,7 @@ jobs:
     
     environment:
       name: production
-      url: ${{ secrets.SITE_URL || 'https://yourdomain.com' }}
+      url: https://yourdomain.com
     
     steps:
       - name: 📥 Download build artifacts
@@ -123,13 +123,7 @@ jobs:
             --cache-control "public, max-age=86400" \
             --delete
 
-      - name: 🔄 Invalidate CloudFront cache
-        if: secrets.CLOUDFRONT_DISTRIBUTION_ID != ''
-        run: |
-          aws cloudfront create-invalidation \
-            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
-            --paths "/*"
-          echo "CloudFront cache invalidated ✓"
+
 
       - name: 🎉 Deployment Summary
         run: |
