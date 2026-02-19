@@ -1,0 +1,180 @@
+---
+const skillGroups = [
+  {
+    category: 'DevOps & Cloud',
+    icon: '⚙️',
+    color: 'cyan',
+    skills: [
+      { name: 'Docker', level: 90 },
+      { name: 'Kubernetes', level: 75 },
+      { name: 'GitHub Actions', level: 88 },
+      { name: 'Terraform', level: 72 },
+      { name: 'AWS', level: 80 },
+      { name: 'Nginx', level: 78 },
+    ],
+  },
+  {
+    category: 'Observability',
+    icon: '📡',
+    color: 'green',
+    skills: [
+      { name: 'Grafana', level: 85 },
+      { name: 'Prometheus', level: 82 },
+      { name: 'OpenTelemetry', level: 70 },
+      { name: 'ELK Stack', level: 76 },
+      { name: 'Jaeger', level: 65 },
+      { name: 'Loki', level: 75 },
+    ],
+  },
+  {
+    category: 'Cybersecurity',
+    icon: '🔐',
+    color: 'orange',
+    skills: [
+      { name: 'Penetration Testing', level: 75 },
+      { name: 'Threat Analysis', level: 80 },
+      { name: 'SIEM', level: 70 },
+      { name: 'Network Security', level: 78 },
+      { name: 'CVE Analysis', level: 72 },
+      { name: 'Zero Trust', level: 68 },
+    ],
+  },
+  {
+    category: 'Data & Analytics',
+    icon: '📊',
+    color: 'cyan',
+    skills: [
+      { name: 'Python', level: 92 },
+      { name: 'Tableau', level: 85 },
+      { name: 'Power BI', level: 82 },
+      { name: 'Pandas / NumPy', level: 88 },
+      { name: 'SQL', level: 85 },
+      { name: 'Apache Spark', level: 65 },
+    ],
+  },
+  {
+    category: 'Backend & APIs',
+    icon: '🚀',
+    color: 'green',
+    skills: [
+      { name: 'FastAPI', level: 88 },
+      { name: 'Next.js', level: 80 },
+      { name: 'PostgreSQL', level: 82 },
+      { name: 'Redis', level: 75 },
+      { name: 'REST / GraphQL', level: 84 },
+      { name: 'Celery', level: 70 },
+    ],
+  },
+];
+
+const colorMap: Record<string, string> = {
+  cyan: 'bg-accent-cyan',
+  green: 'bg-accent-green',
+  orange: 'bg-accent-orange',
+};
+
+const borderColorMap: Record<string, string> = {
+  cyan: 'border-accent-cyan/30',
+  green: 'border-accent-green/30',
+  orange: 'border-accent-orange/30',
+};
+
+const textColorMap: Record<string, string> = {
+  cyan: 'text-accent-cyan',
+  green: 'text-accent-green',
+  orange: 'text-accent-orange',
+};
+---
+
+<section id="skills" class="py-24 px-6 bg-bg-secondary/30">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <div class="flex items-center gap-3 mb-12" data-animate>
+      <span class="font-mono text-accent-cyan text-sm">02.</span>
+      <h2 class="font-display text-2xl font-bold text-text-primary">tech stack</h2>
+      <div class="flex-1 h-px bg-bg-border max-w-xs"></div>
+    </div>
+
+    <!-- Skill grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {skillGroups.map((group, i) => (
+        <div
+          class={`bg-bg-card border ${borderColorMap[group.color]} rounded-lg p-6 card-hover`}
+          data-animate
+          data-animate-delay={String(Math.min(i + 1, 5))}
+          style={`transition-delay: ${i * 0.05}s`}
+        >
+          <!-- Header -->
+          <div class="flex items-center gap-3 mb-5">
+            <span class="text-2xl">{group.icon}</span>
+            <h3 class={`font-display font-semibold text-base ${textColorMap[group.color]}`}>
+              {group.category}
+            </h3>
+          </div>
+
+          <!-- Skills with bars -->
+          <div class="space-y-3.5">
+            {group.skills.map((skill) => (
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-mono text-xs text-text-secondary">{skill.name}</span>
+                  <span class="font-mono text-xs text-text-muted">{skill.level}%</span>
+                </div>
+                <div class="h-1 bg-bg-border rounded-full overflow-hidden">
+                  <div
+                    class={`h-full ${colorMap[group.color]} rounded-full skill-bar`}
+                    style={`width: 0%; --target-width: ${skill.level}%`}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Certifications / Learning -->
+    <div class="mt-12 p-6 bg-bg-card border border-bg-border rounded-lg" data-animate>
+      <div class="font-mono text-xs text-accent-cyan mb-4">// sertifikalar & hedefler</div>
+      <div class="flex flex-wrap gap-3">
+        {[
+          { label: 'AWS Solutions Architect', status: 'studying', color: 'orange' },
+          { label: 'CKA - Certified Kubernetes Admin', status: 'planned', color: 'cyan' },
+          { label: 'OSCP', status: 'planned', color: 'green' },
+          { label: 'Google Data Analytics', status: 'completed', color: 'green' },
+          { label: 'Docker DCA', status: 'completed', color: 'green' },
+        ].map((cert) => (
+          <div class={`flex items-center gap-2 px-3 py-2 border rounded font-mono text-xs
+            ${cert.color === 'green' ? 'border-accent-green/30 bg-accent-green/5 text-accent-green' :
+              cert.color === 'orange' ? 'border-accent-orange/30 bg-accent-orange/5 text-accent-orange' :
+              'border-accent-cyan/30 bg-accent-cyan/5 text-accent-cyan'}`}>
+            <span>{cert.status === 'completed' ? '✓' : cert.status === 'studying' ? '⏳' : '○'}</span>
+            <span>{cert.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Animate skill bars when in viewport
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = entry.target.querySelectorAll('.skill-bar');
+        bars.forEach((bar: Element) => {
+          const el = bar as HTMLElement;
+          const target = el.style.getPropertyValue('--target-width');
+          setTimeout(() => {
+            el.style.width = target;
+            el.style.transition = 'width 1s cubic-bezier(0.4, 0, 0.2, 1)';
+          }, 200);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+</script>

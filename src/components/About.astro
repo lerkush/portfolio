@@ -1,0 +1,104 @@
+---
+---
+
+<section id="about" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <div class="flex items-center gap-3 mb-12" data-animate>
+      <span class="font-mono text-accent-cyan text-sm">01.</span>
+      <h2 class="font-display text-2xl font-bold text-text-primary">about</h2>
+      <div class="flex-1 h-px bg-bg-border max-w-xs"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-12 lg:gap-20">
+      <!-- Text -->
+      <div class="lg:col-span-3 space-y-5" data-animate data-animate-delay="1">
+        <p class="text-text-secondary leading-relaxed text-lg">
+          Merhaba! Ben yazılım mühendisi olarak sistemlerin güvenilirliğini ve verimliliğini artırmaya odaklanıyorum.
+          DevOps kültürünü benimseyerek, CI/CD pipeline'ları otomatize ediyor, container orchestration ile
+          ölçeklenebilir altyapılar kuruyorum.
+        </p>
+        <p class="text-text-secondary leading-relaxed">
+          Siber güvenlik alanında tehdit tespiti ve zafiyet analizi üzerine çalışırken,
+          veri analizi tarafında <span class="text-text-primary">Python</span>, <span class="text-text-primary">Tableau</span>
+          ve <span class="text-text-primary">Power BI</span> ile anlamlı içgörüler üretiyorum.
+          Observability stack'iyle sistemlerin davranışını anlamak ve proaktif müdahale etmek en sevdiğim
+          problemler arasında.
+        </p>
+        <p class="text-text-secondary leading-relaxed">
+          Serbest zamanımda açık kaynak projelere katkı veriyor, CTF yarışmalarına katılıyor
+          ve öğrendiklerimi bu blogda paylaşıyorum.
+        </p>
+
+        <!-- Current focus -->
+        <div class="mt-8 p-4 bg-bg-card border border-bg-border rounded-lg">
+          <div class="font-mono text-xs text-accent-cyan mb-3">// şu an üzerinde çalıştıklarım</div>
+          <div class="space-y-2">
+            {[
+              'eBPF tabanlı runtime security monitoring',
+              'OpenTelemetry ile distributed tracing',
+              'LLM-destekli log analizi',
+              'Kubernetes security hardening',
+            ].map((item) => (
+              <div class="flex items-center gap-2 text-sm text-text-secondary">
+                <span class="w-1.5 h-1.5 bg-accent-green rounded-full flex-shrink-0"></span>
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile card -->
+      <div class="lg:col-span-2" data-animate data-animate-delay="2">
+        <!-- Avatar placeholder -->
+        <div class="relative mb-6">
+          <div class="w-48 h-48 mx-auto lg:mx-0 bg-bg-card border border-bg-border rounded-lg overflow-hidden relative">
+            <!-- Placeholder avatar with initials -->
+            <div class="absolute inset-0 bg-gradient-to-br from-accent-cyan/10 to-accent-green/10 flex items-center justify-center">
+              <span class="font-display text-6xl font-bold text-gradient-cyan">YN</span>
+            </div>
+            <!-- Corner accent -->
+            <div class="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-accent-cyan/50 rounded-tr-lg"></div>
+            <div class="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-accent-green/50 rounded-bl-lg"></div>
+          </div>
+          <!-- Glow -->
+          <div class="absolute inset-0 w-48 h-48 mx-auto lg:mx-0 rounded-lg bg-accent-cyan/10 blur-xl -z-10"></div>
+        </div>
+
+        <!-- Info card -->
+        <div class="bg-bg-card border border-bg-border rounded-lg p-5 font-mono text-sm space-y-3">
+          {[
+            { key: 'email', value: 'your@email.com', color: 'text-accent-cyan' },
+            { key: 'location', value: 'Istanbul, TR', color: 'text-text-secondary' },
+            { key: 'exp', value: '4+ years', color: 'text-accent-green' },
+            { key: 'status', value: 'open to work ✓', color: 'text-accent-green' },
+          ].map(({ key, value, color }) => (
+            <div class="flex items-start gap-2">
+              <span class="text-text-muted w-20 flex-shrink-0">{key}:</span>
+              <span class={color}>{value}</span>
+            </div>
+          ))}
+        </div>
+
+        <!-- Social links -->
+        <div class="flex gap-3 mt-4">
+          {[
+            { label: 'GitHub', href: 'https://github.com/yourusername', icon: 'gh' },
+            { label: 'LinkedIn', href: 'https://linkedin.com/in/yourusername', icon: 'li' },
+            { label: 'Twitter', href: 'https://twitter.com/yourusername', icon: 'tw' },
+          ].map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-2 text-center border border-bg-border rounded font-mono text-xs text-text-muted hover:text-accent-cyan hover:border-accent-cyan/40 transition-all"
+            >
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

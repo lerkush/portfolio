@@ -1,0 +1,155 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+let posts: any[] = [];
+try {
+  const allPosts = await getCollection('blog');
+  posts = allPosts.sort(
+    (a: any, b: any) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+  );
+} catch (e) {
+  // No posts yet
+}
+
+// Gather all unique tags
+const allTags = [...new Set(posts.flatMap((p: any) => p.data.tags || []))];
+---
+
+<Layout
+  title="Blog — Your Name"
+  description="DevOps, Cybersecurity, Data Analytics ve Observability üzerine teknik yazılar."
+>
+  <div class="max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <!-- Header -->
+    <div class="mb-16">
+      <div class="font-mono text-sm text-accent-cyan mb-3">$ ls -la ~/writings</div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-text-primary mb-4">
+        Blog
+      </h1>
+      <p class="text-text-secondary text-lg max-w-lg">
+        DevOps, siber güvenlik, veri mühendisliği ve observability üzerine deneyimler,
+        çözümler ve düşünceler.
+      </p>
+    </div>
+
+    {posts.length === 0 ? (
+      <!-- Empty state -->
+      <div class="bg-bg-card border border-bg-border rounded-lg p-12 text-center">
+        <div class="font-mono text-4xl mb-4">📝</div>
+        <h3 class="font-display text-xl font-semibold text-text-primary mb-2">
+          Henüz yazı yok
+        </h3>
+        <p class="text-text-secondary text-sm">
+          İlk blog yazısı yakında yayınlanacak. Takipte kalın!
+        </p>
+        <div class="mt-6 font-mono text-xs text-accent-cyan">
+          $ echo "coming soon..."
+        </div>
+      </div>
+    ) : (
+      <div class="space-y-6">
+        <!-- Tag filter -->
+        {allTags.length > 0 && (
+          <div class="flex flex-wrap gap-2 mb-8" id="tag-filters">
+            <button
+              class="tag-btn active font-mono text-xs px-3 py-1.5 border border-accent-cyan/50 bg-accent-cyan/10 text-accent-cyan rounded transition-all"
+              data-tag="all"
+            >
+              all ({posts.length})
+            </button>
+            {allTags.map((tag: string) => (
+              <button
+                class="tag-btn font-mono text-xs px-3 py-1.5 border border-bg-border text-text-muted rounded hover:border-accent-cyan/30 hover:text-accent-cyan transition-all"
+                data-tag={tag}
+              >
+                #{tag}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <!-- Posts list -->
+        <div id="posts-list" class="space-y-4">
+          {posts.map((post: any) => {
+            const date = new Date(post.data.pubDate).toLocaleDateString('tr-TR', {
+              year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            return (
+              <a
+                href={`/blog/${post.slug}`}
+                class="group flex gap-6 p-5 bg-bg-card border border-bg-border rounded-lg hover:border-accent-cyan/40 transition-all card-hover"
+                data-tags={JSON.stringify(post.data.tags || [])}
+              >
+                <!-- Date -->
+                <div class="hidden sm:block w-24 flex-shrink-0 pt-1">
+                  <time class="font-mono text-xs text-text-muted leading-tight">
+                    {date.split(' ').map((part: string, i: number) => (
+                      <span class={i === 2 ? 'text-accent-cyan block' : 'block'}>{part}</span>
+                    ))}
+                  </time>
+                </div>
+
+                <!-- Content -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap gap-2 mb-2">
+                    {(post.data.tags || []).slice(0, 3).map((tag: string) => (
+                      <span class="font-mono text-xs text-accent-green/80">#{tag}</span>
+                    ))}
+                  </div>
+
+                  <h2 class="font-display text-lg font-semibold text-text-primary mb-1.5 group-hover:text-accent-cyan transition-colors leading-snug">
+                    {post.data.title}
+                  </h2>
+
+                  <p class="text-text-secondary text-sm line-clamp-2 leading-relaxed">
+                    {post.data.description}
+                  </p>
+
+                  {post.data.readingTime && (
+                    <div class="mt-3 font-mono text-xs text-text-muted">
+                      {post.data.readingTime} dk okuma
+                    </div>
+                  )}
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden sm:flex items-center text-text-muted group-hover:text-accent-cyan group-hover:translate-x-1 transition-all">
+                  →
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    )}
+  </div>
+</Layout>
+
+<script>
+  const tagBtns = document.querySelectorAll('.tag-btn');
+  const postCards = document.querySelectorAll('#posts-list a[data-tags]');
+
+  tagBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tag = btn.getAttribute('data-tag');
+
+      // Update active button
+      tagBtns.forEach(b => b.classList.remove('active', 'border-accent-cyan/50', 'bg-accent-cyan/10', 'text-accent-cyan'));
+      btn.classList.add('active', 'border-accent-cyan/50', 'bg-accent-cyan/10', 'text-accent-cyan');
+
+      // Filter posts
+      postCards.forEach(card => {
+        const cardEl = card as HTMLElement;
+        if (tag === 'all') {
+          cardEl.style.display = '';
+        } else {
+          const tags = JSON.parse(cardEl.getAttribute('data-tags') || '[]');
+          cardEl.style.display = tags.includes(tag) ? '' : 'none';
+        }
+      });
+    });
+  });
+</script>

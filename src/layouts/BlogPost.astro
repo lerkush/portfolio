@@ -1,0 +1,178 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: string;
+    tags: string[];
+    readingTime?: number;
+  };
+}
+
+const { frontmatter } = Astro.props;
+const { title, description, pubDate, tags, readingTime } = frontmatter;
+
+const formattedDate = new Date(pubDate).toLocaleDateString('tr-TR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout title={`${title} — Blog`} description={description}>
+  <article class="max-w-3xl mx-auto px-6 pt-32 pb-24">
+    <!-- Back link -->
+    <a
+      href="/blog"
+      class="inline-flex items-center gap-2 text-sm font-mono text-text-secondary hover:text-accent-cyan transition-colors mb-12 group"
+    >
+      <span class="group-hover:-translate-x-1 transition-transform">←</span>
+      <span>cd /blog</span>
+    </a>
+
+    <!-- Header -->
+    <header class="mb-12">
+      <div class="flex flex-wrap gap-2 mb-4">
+        {tags.map((tag) => (
+          <span class="text-xs font-mono px-2 py-1 bg-accent-dim/30 text-accent-cyan border border-accent-cyan/20 rounded">
+            #{tag}
+          </span>
+        ))}
+      </div>
+
+      <h1 class="font-display text-3xl md:text-5xl font-bold text-text-primary leading-tight mb-4">
+        {title}
+      </h1>
+
+      <p class="text-text-secondary text-lg mb-6">{description}</p>
+
+      <div class="flex items-center gap-4 text-sm font-mono text-text-muted border-t border-bg-border pt-4">
+        <time datetime={pubDate}>{formattedDate}</time>
+        {readingTime && (
+          <span>·</span>
+          <span>{readingTime} dk okuma</span>
+        )}
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="prose-custom">
+      <slot />
+    </div>
+  </article>
+</Layout>
+
+<style is:global>
+  .prose-custom {
+    color: #C9D1D9;
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+
+  .prose-custom h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #E6EDF3;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #1A2535;
+  }
+
+  .prose-custom h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #E6EDF3;
+    margin: 2rem 0 0.75rem;
+  }
+
+  .prose-custom p { margin: 1.25rem 0; }
+
+  .prose-custom a {
+    color: #00D9FF;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .prose-custom a:hover { border-bottom-color: #00D9FF; }
+
+  .prose-custom code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: #0F1923;
+    color: #00FF88;
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+    border: 1px solid #1A2535;
+  }
+
+  .prose-custom pre {
+    background: #0D1117;
+    border: 1px solid #1A2535;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .prose-custom pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.9rem;
+    color: #C9D1D9;
+  }
+
+  .prose-custom blockquote {
+    border-left: 3px solid #00D9FF;
+    padding-left: 1.25rem;
+    color: #8B949E;
+    font-style: italic;
+    margin: 1.5rem 0;
+  }
+
+  .prose-custom ul, .prose-custom ol {
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .prose-custom li { margin: 0.5rem 0; }
+
+  .prose-custom strong { color: #E6EDF3; font-weight: 600; }
+
+  .prose-custom hr {
+    border: none;
+    border-top: 1px solid #1A2535;
+    margin: 2.5rem 0;
+  }
+
+  .prose-custom table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .prose-custom th {
+    background: #0F1923;
+    color: #00D9FF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1rem;
+    border: 1px solid #1A2535;
+    text-align: left;
+  }
+
+  .prose-custom td {
+    padding: 0.75rem 1rem;
+    border: 1px solid #1A2535;
+    color: #C9D1D9;
+  }
+
+  .prose-custom tr:hover td { background: #0F1923; }
+</style>

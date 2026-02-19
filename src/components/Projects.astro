@@ -1,0 +1,222 @@
+---
+const projects = [
+  {
+    title: 'Observability Platform',
+    description: 'Prometheus + Grafana + Loki + Tempo stack ile tam observability çözümü. Kubernetes cluster monitoring, distributed tracing ve log aggregation tek panelden.',
+    tags: ['Kubernetes', 'Grafana', 'Prometheus', 'OpenTelemetry', 'Loki'],
+    status: 'live',
+    type: 'DevOps / Observability',
+    github: 'https://github.com/yourusername/obs-platform',
+    demo: 'https://demo.yourdomain.com',
+    highlight: true,
+    metrics: ['99.9% uptime', '< 2s alert latency', '50+ dashboards'],
+  },
+  {
+    title: 'Threat Intelligence Dashboard',
+    description: 'SIEM entegrasyonu ile gerçek zamanlı tehdit izleme. IOC feed\'leri, anomali tespiti ve otomatik incident response playbook\'ları.',
+    tags: ['Python', 'FastAPI', 'ELK Stack', 'Docker', 'MITRE ATT&CK'],
+    status: 'wip',
+    type: 'Cybersecurity',
+    github: 'https://github.com/yourusername/threat-intel',
+    demo: null,
+    highlight: true,
+    metrics: ['1000+ IOC/gün', 'ML tabanlı anomali', 'SIEM entegre'],
+  },
+  {
+    title: 'DataFlow Pipeline',
+    description: 'E-ticaret verileri için end-to-end ETL pipeline. Apache Airflow ile orchestration, dbt ile transformation ve Tableau ile visualization.',
+    tags: ['Python', 'Airflow', 'dbt', 'PostgreSQL', 'Tableau'],
+    status: 'live',
+    type: 'Data Engineering',
+    github: 'https://github.com/yourusername/dataflow',
+    demo: 'https://tableau.yourdomain.com',
+    highlight: false,
+    metrics: ['10M+ satır/gün', 'Gerçek zamanlı', 'Power BI entegre'],
+  },
+  {
+    title: 'FastAPI Microservices',
+    description: 'Docker ve Kubernetes üzerinde çalışan microservice mimarisi. JWT auth, rate limiting, circuit breaker pattern ve distributed caching.',
+    tags: ['FastAPI', 'Docker', 'Redis', 'PostgreSQL', 'Traefik'],
+    status: 'live',
+    type: 'Backend Development',
+    github: 'https://github.com/yourusername/fastapi-ms',
+    demo: null,
+    highlight: false,
+    metrics: ['< 50ms p99', '10k req/s', 'Auto-scaling'],
+  },
+  {
+    title: 'CI/CD Templates Library',
+    description: 'GitHub Actions, GitLab CI ve Jenkins için reusable workflow template\'leri. Docker build, test, security scan ve cloud deploy otomasyonu.',
+    tags: ['GitHub Actions', 'Docker', 'Trivy', 'AWS', 'Terraform'],
+    status: 'live',
+    type: 'DevOps',
+    github: 'https://github.com/yourusername/cicd-templates',
+    demo: null,
+    highlight: false,
+    metrics: ['50+ template', 'Security scan', 'Multi-cloud'],
+  },
+  {
+    title: 'Security CTF Writeups',
+    description: 'Çeşitli CTF yarışmalarından writeup\'lar ve araç scriptleri. Web exploits, binary exploitation, forensics ve cryptography çözümleri.',
+    tags: ['Python', 'Reverse Engineering', 'Web Security', 'Cryptography'],
+    status: 'ongoing',
+    type: 'Cybersecurity',
+    github: 'https://github.com/yourusername/ctf-writeups',
+    demo: null,
+    highlight: false,
+    metrics: ['30+ CTF', 'Top 10% rank', 'HackTheBox Pro'],
+  },
+];
+
+const statusConfig: Record<string, { label: string; color: string }> = {
+  live: { label: 'live', color: 'text-accent-green border-accent-green/30 bg-accent-green/5' },
+  wip: { label: 'in progress', color: 'text-accent-orange border-accent-orange/30 bg-accent-orange/5' },
+  ongoing: { label: 'ongoing', color: 'text-accent-cyan border-accent-cyan/30 bg-accent-cyan/5' },
+};
+---
+
+<section id="projects" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <div class="flex items-center gap-3 mb-4" data-animate>
+      <span class="font-mono text-accent-cyan text-sm">03.</span>
+      <h2 class="font-display text-2xl font-bold text-text-primary">projects</h2>
+      <div class="flex-1 h-px bg-bg-border max-w-xs"></div>
+    </div>
+    <p class="text-text-muted font-mono text-sm mb-12" data-animate>
+      $ ls -la ~/projects | grep "★ featured"
+    </p>
+
+    <!-- Featured projects (2 columns, larger) -->
+    <div class="grid lg:grid-cols-2 gap-6 mb-6">
+      {projects.filter(p => p.highlight).map((project, i) => (
+        <div
+          class="bg-bg-card border border-bg-border rounded-lg p-6 card-hover relative overflow-hidden group"
+          data-animate
+          data-animate-delay={String(i + 1)}
+        >
+          <!-- Background accent -->
+          <div class="absolute top-0 right-0 w-32 h-32 bg-accent-cyan/3 rounded-bl-full pointer-events-none group-hover:bg-accent-cyan/5 transition-colors"></div>
+
+          <!-- Header -->
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <div class="font-mono text-xs text-text-muted mb-1">{project.type}</div>
+              <h3 class="font-display text-xl font-bold text-text-primary group-hover:text-accent-cyan transition-colors">
+                {project.title}
+              </h3>
+            </div>
+            <span class={`font-mono text-xs px-2 py-1 border rounded ${statusConfig[project.status].color}`}>
+              {statusConfig[project.status].label}
+            </span>
+          </div>
+
+          <p class="text-text-secondary text-sm leading-relaxed mb-5">
+            {project.description}
+          </p>
+
+          <!-- Metrics -->
+          <div class="flex gap-3 mb-5">
+            {project.metrics.map((m) => (
+              <div class="text-xs font-mono text-text-muted bg-bg-secondary px-2 py-1 rounded border border-bg-border">
+                {m}
+              </div>
+            ))}
+          </div>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mb-5">
+            {project.tags.map((tag) => (
+              <span class="font-mono text-xs text-accent-cyan/80 px-2 py-0.5 bg-accent-dim/20 rounded border border-accent-cyan/10">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <!-- Links -->
+          <div class="flex items-center gap-4 font-mono text-sm">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-text-muted hover:text-accent-cyan transition-colors flex items-center gap-1"
+              >
+                <span>↗</span> github
+              </a>
+            )}
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-text-muted hover:text-accent-green transition-colors flex items-center gap-1"
+              >
+                <span>↗</span> demo
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Other projects (3 columns) -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {projects.filter(p => !p.highlight).map((project, i) => (
+        <div
+          class="bg-bg-card border border-bg-border rounded-lg p-5 card-hover group"
+          data-animate
+          data-animate-delay={String(Math.min(i + 1, 5))}
+        >
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs text-text-muted">{project.type}</span>
+            <span class={`font-mono text-xs px-1.5 py-0.5 border rounded ${statusConfig[project.status].color}`}>
+              {statusConfig[project.status].label}
+            </span>
+          </div>
+
+          <h3 class="font-display text-base font-semibold text-text-primary mb-2 group-hover:text-accent-cyan transition-colors">
+            {project.title}
+          </h3>
+
+          <p class="text-text-secondary text-xs leading-relaxed mb-4 line-clamp-3">
+            {project.description}
+          </p>
+
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span class="font-mono text-xs text-accent-cyan/70 px-1.5 py-0.5 bg-accent-dim/10 rounded">
+                {tag}
+              </span>
+            ))}
+            {project.tags.length > 3 && (
+              <span class="font-mono text-xs text-text-muted">+{project.tags.length - 3}</span>
+            )}
+          </div>
+
+          <div class="flex gap-3 font-mono text-xs">
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noopener noreferrer"
+                class="text-text-muted hover:text-accent-cyan transition-colors">
+                ↗ github
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- More on GitHub -->
+    <div class="mt-10 text-center" data-animate>
+      <a
+        href="https://github.com/yourusername"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 font-mono text-sm text-text-secondary hover:text-accent-cyan transition-colors group"
+      >
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+        github.com/yourusername'de daha fazlası
+      </a>
+    </div>
+  </div>
+</section>

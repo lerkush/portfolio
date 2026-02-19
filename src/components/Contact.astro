@@ -1,0 +1,179 @@
+---
+---
+
+<section id="contact" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <div class="flex items-center gap-3 mb-12" data-animate>
+      <span class="font-mono text-accent-cyan text-sm">05.</span>
+      <h2 class="font-display text-2xl font-bold text-text-primary">contact</h2>
+      <div class="flex-1 h-px bg-bg-border max-w-xs"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+      <!-- Left: Message -->
+      <div data-animate>
+        <h3 class="font-display text-3xl md:text-4xl font-bold text-text-primary mb-4 leading-tight">
+          Bir şey inşa <span class="text-gradient-cyan">edelim mi?</span>
+        </h3>
+        <p class="text-text-secondary leading-relaxed mb-8">
+          Yeni projeler, işbirliği fırsatları veya sadece bir selam için bana ulaşabilirsiniz.
+          Mesajınıza en kısa sürede dönmeye çalışıyorum.
+        </p>
+
+        <!-- Contact options -->
+        <div class="space-y-4">
+          {[
+            {
+              label: 'Email',
+              value: 'lutfiyye@gmail.com',
+              href: 'mailto:lutfiyye@gmail.com',
+              icon: '📧',
+              sublabel: '24-48 saat içinde yanıtlarım',
+            },
+            {
+              label: 'LinkedIn',
+              value: '/in/lerkush',
+              href: 'https://linkedin.com/in/lerkush',
+              icon: '💼',
+              sublabel: 'Profesyonel bağlantılar için',
+            },
+            {
+              label: 'GitHub',
+              value: 'github.com/lerkush',
+              href: 'https://github.com/lerkush',
+              icon: '🐙',
+              sublabel: 'Kod ve projeler',
+            },
+          ].map((contact) => (
+            <a
+              href={contact.href}
+              target={contact.href.startsWith('mailto') ? undefined : '_blank'}
+              rel={contact.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+              class="flex items-center gap-4 p-4 bg-bg-card border border-bg-border rounded-lg hover:border-accent-cyan/40 transition-all group"
+            >
+              <span class="text-2xl">{contact.icon}</span>
+              <div class="flex-1">
+                <div class="font-mono text-xs text-text-muted mb-0.5">{contact.label}</div>
+                <div class="text-text-primary group-hover:text-accent-cyan transition-colors font-medium">
+                  {contact.value}
+                </div>
+                <div class="font-mono text-xs text-text-muted mt-0.5">{contact.sublabel}</div>
+              </div>
+              <span class="text-text-muted group-hover:text-accent-cyan transition-all group-hover:translate-x-1">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: Quick message form -->
+      <div data-animate data-animate-delay="2">
+        <div class="bg-bg-card border border-bg-border rounded-lg p-6">
+          <div class="font-mono text-xs text-accent-cyan mb-5">// hızlı mesaj gönder</div>
+
+          <form
+            id="contact-form"
+            action="https://formspree.io/f/mbdaalke"
+            method="POST"
+            class="space-y-4"
+          >
+            <div>
+              <label class="block font-mono text-xs text-text-muted mb-1.5">isim *</label>
+              <input
+                type="text"
+                name="name"
+                required
+                class="w-full bg-bg-secondary border border-bg-border rounded px-4 py-2.5 font-body text-sm text-text-primary focus:outline-none focus:border-accent-cyan/60 transition-colors placeholder:text-text-muted"
+                placeholder="Adınız Soyadınız"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs text-text-muted mb-1.5">email *</label>
+              <input
+                type="email"
+                name="email"
+                required
+                class="w-full bg-bg-secondary border border-bg-border rounded px-4 py-2.5 font-body text-sm text-text-primary focus:outline-none focus:border-accent-cyan/60 transition-colors placeholder:text-text-muted"
+                placeholder="your@email.com"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs text-text-muted mb-1.5">konu</label>
+              <select
+                name="subject"
+                class="w-full bg-bg-secondary border border-bg-border rounded px-4 py-2.5 font-body text-sm text-text-primary focus:outline-none focus:border-accent-cyan/60 transition-colors"
+              >
+                <option value="">Konu seçin...</option>
+                <option value="job">İş fırsatı</option>
+                <option value="collab">İşbirliği</option>
+                <option value="freelance">Freelance proje</option>
+                <option value="other">Diğer</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs text-text-muted mb-1.5">mesaj *</label>
+              <textarea
+                name="message"
+                required
+                rows={4}
+                class="w-full bg-bg-secondary border border-bg-border rounded px-4 py-2.5 font-body text-sm text-text-primary focus:outline-none focus:border-accent-cyan/60 transition-colors placeholder:text-text-muted resize-none"
+                placeholder="Projenizi veya fikrinizi anlatın..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 bg-accent-cyan text-bg-primary font-mono font-semibold text-sm rounded hover:bg-accent-cyan/90 transition-all hover:shadow-[0_0_24px_rgba(0,217,255,0.3)] active:scale-[0.98]"
+              id="submit-btn"
+            >
+              mesajı gönder →
+            </button>
+
+            <p class="text-xs text-text-muted font-mono text-center">
+              * zorunlu alanlar — verileriniz üçüncü taraflarla paylaşılmaz
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.textContent = 'gönderiliyor...';
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        btn.textContent = '✓ mesaj gönderildi!';
+        btn.classList.remove('bg-accent-cyan');
+        btn.classList.add('bg-accent-green/80');
+        form.reset();
+      } else {
+        throw new Error();
+      }
+    } catch {
+      btn.textContent = '✗ hata — tekrar deneyin';
+      btn.classList.add('bg-red-500/80');
+      btn.disabled = false;
+      setTimeout(() => {
+        btn.textContent = 'mesajı gönder →';
+        btn.classList.remove('bg-red-500/80');
+      }, 3000);
+    }
+  });
+</script>

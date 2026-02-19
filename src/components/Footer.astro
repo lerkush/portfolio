@@ -1,0 +1,46 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-bg-border py-10 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Left -->
+      <div>
+        <div class="font-mono text-xs text-text-muted mb-1">
+          <span class="text-accent-cyan">$</span> echo "made with ❤️ + ☕"
+        </div>
+        <p class="font-mono text-xs text-text-muted">
+          © {year} Lütfiye Erkuş — Built with
+          <a href="https://astro.build" target="_blank" rel="noopener" class="text-accent-cyan hover:underline">Astro</a>
+          , deployed on
+          <a href="https://aws.amazon.com/s3" target="_blank" rel="noopener" class="text-accent-cyan hover:underline">AWS S3</a>
+        </p>
+      </div>
+
+      <!-- Right: Quick links -->
+      <nav class="flex items-center gap-4 font-mono text-xs text-text-muted">
+        {[
+          { href: '#about', label: 'about' },
+          { href: '#projects', label: 'projects' },
+          { href: '/blog', label: 'blog' },
+          { href: '/rss.xml', label: 'rss' },
+        ].map((link) => (
+          <a href={link.href} class="hover:text-accent-cyan transition-colors">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-8 pt-6 border-t border-bg-border/50 flex items-center justify-center gap-2 font-mono text-xs text-text-muted">
+      <span class="w-2 h-2 bg-accent-green rounded-full animate-pulse"></span>
+      <span>All systems operational</span>
+      <span class="text-bg-border">|</span>
+      <a href="https://github.com/yourusername/portfolio" target="_blank" rel="noopener" class="hover:text-accent-cyan transition-colors">
+        source code ↗
+      </a>
+    </div>
+  </div>
+</footer>

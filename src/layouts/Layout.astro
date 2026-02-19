@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = 'Lütfiye Erkuş — Data Analyst',
+  description = 'Software engineer specializing in DevOps, Cybersecurity, Data Analytics, and Observability. Building reliable systems and data-driven insights.',
+  image = '/og-image.png',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body class="bg-bg-primary min-h-screen relative">
+    <!-- Scan line effect -->
+    <div class="pointer-events-none fixed inset-0 z-50 overflow-hidden opacity-[0.03]">
+      <div class="animate-scan absolute inset-x-0 h-px bg-accent-cyan"></div>
+    </div>
+
+    <!-- Grid background -->
+    <div
+      class="pointer-events-none fixed inset-0 bg-grid-pattern bg-grid opacity-100"
+      style="mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%)"
+    ></div>
+
+    <!-- Hero glow -->
+    <div class="pointer-events-none fixed inset-0 bg-hero-gradient"></div>
+
+    <Header />
+    <main class="relative z-10">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Intersection Observer for scroll animations -->
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll('[data-animate]').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+
+    <style is:global>
+      [data-animate] {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      [data-animate].in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      [data-animate-delay="1"] { transition-delay: 0.1s; }
+      [data-animate-delay="2"] { transition-delay: 0.2s; }
+      [data-animate-delay="3"] { transition-delay: 0.3s; }
+      [data-animate-delay="4"] { transition-delay: 0.4s; }
+      [data-animate-delay="5"] { transition-delay: 0.5s; }
+    </style>
+  </body>
+</html>

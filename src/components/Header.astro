@@ -1,0 +1,103 @@
+---
+const navLinks = [
+  { href: '/#about', label: 'about' },
+  { href: '/#skills', label: 'skills' },
+  { href: '/#projects', label: 'projects' },
+  { href: '/blog', label: 'blog' },
+  { href: '/#contact', label: 'contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  id="header"
+  class="fixed top-0 inset-x-0 z-40 transition-all duration-300"
+>
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 group">
+      <div class="w-8 h-8 border border-accent-cyan/60 flex items-center justify-center rounded group-hover:border-accent-cyan transition-colors">
+        <span class="font-mono text-xs text-accent-cyan font-bold">LE</span>
+      </div>
+      <span class="font-mono text-sm text-text-secondary group-hover:text-accent-cyan transition-colors hidden sm:block">
+        ~/portfolio
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="px-3 py-1.5 font-mono text-sm text-text-secondary hover:text-accent-cyan transition-colors relative group"
+        >
+          <span class="text-accent-cyan/40 group-hover:text-accent-cyan/80 transition-colors">./</span>{link.label}
+          <span class="absolute bottom-0 left-3 right-3 h-px bg-accent-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+        </a>
+      ))}
+    </nav>
+
+    <!-- CTA -->
+    <a
+      href="/resume.pdf"
+      target="_blank"
+      class="hidden sm:flex items-center gap-2 px-4 py-1.5 border border-accent-cyan/40 text-accent-cyan font-mono text-sm rounded hover:bg-accent-cyan/10 hover:border-accent-cyan transition-all duration-200"
+    >
+      <span class="text-xs">↓</span> resume
+    </a>
+
+    <!-- Mobile menu button -->
+    <button
+      id="menu-toggle"
+      class="md:hidden flex flex-col gap-1.5 p-2"
+      aria-label="Toggle menu"
+    >
+      <span class="w-5 h-px bg-accent-cyan block transition-all" id="bar1"></span>
+      <span class="w-5 h-px bg-accent-cyan block transition-all" id="bar2"></span>
+      <span class="w-3 h-px bg-accent-cyan block transition-all" id="bar3"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden bg-bg-secondary/95 backdrop-blur-lg border-b border-bg-border"
+  >
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="font-mono text-sm text-text-secondary hover:text-accent-cyan py-2 border-b border-bg-border/50 transition-colors"
+        >
+          <span class="text-accent-cyan/50">~/</span>{link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Sticky header blur
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      header?.classList.add('bg-bg-primary/80', 'backdrop-blur-lg', 'border-b', 'border-bg-border');
+    } else {
+      header?.classList.remove('bg-bg-primary/80', 'backdrop-blur-lg', 'border-b', 'border-bg-border');
+    }
+  });
+
+  // Mobile menu
+  const toggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  toggle?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  // Close on link click
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+</script>

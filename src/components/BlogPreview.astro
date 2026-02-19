@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+
+let recentPosts: any[] = [];
+try {
+  const allPosts = await getCollection('blog');
+  recentPosts = allPosts
+    .sort((a: any, b: any) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime())
+    .slice(0, 3);
+} catch (e) {
+  // No blog posts yet
+}
+
+// Fallback placeholder posts if no content yet
+const placeholderPosts = [
+  {
+    slug: 'ebpf-runtime-security',
+    data: {
+      title: 'eBPF ile Runtime Security Monitoring',
+      description: 'Linux kernel\'ının derinliklerine inerek container\'larda gerçek zamanlı güvenlik monitöring nasıl yapılır?',
+      pubDate: '2024-03-15',
+      tags: ['eBPF', 'Security', 'Kubernetes', 'Linux'],
+      readingTime: 12,
+    }
+  },
+  {
+    slug: 'opentelemetry-distributed-tracing',
+    data: {
+      title: 'OpenTelemetry ile Distributed Tracing',
+      description: 'Microservice mimarisinde request\'leri uçtan uca izlemek için OpenTelemetry nasıl kurulur?',
+      pubDate: '2024-03-01',
+      tags: ['OpenTelemetry', 'Observability', 'FastAPI', 'Jaeger'],
+      readingTime: 8,
+    }
+  },
+  {
+    slug: 'python-threat-intelligence',
+    data: {
+      title: 'Python ile Threat Intelligence Otomasyonu',
+      description: 'MISP, VirusTotal ve MITRE ATT&CK entegrasyonuyla IOC yönetimi ve tehdit avı otomasyonu.',
+      pubDate: '2024-02-20',
+      tags: ['Python', 'Cybersecurity', 'SIEM', 'Automation'],
+      readingTime: 10,
+    }
+  },
+];
+
+const posts = recentPosts.length > 0 ? recentPosts : placeholderPosts;
+
+const tagColors = ['text-accent-cyan', 'text-accent-green', 'text-accent-orange'];
+---
+
+<section id="blog" class="py-24 px-6 bg-bg-secondary/20">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <div class="flex items-center gap-3 mb-4" data-animate>
+      <span class="font-mono text-accent-cyan text-sm">04.</span>
+      <h2 class="font-display text-2xl font-bold text-text-primary">blog</h2>
+      <div class="flex-1 h-px bg-bg-border max-w-xs"></div>
+    </div>
+    <p class="text-text-muted font-mono text-sm mb-12" data-animate>
+      $ cat /dev/mind &gt; blog.md
+    </p>
+
+    <!-- Posts grid -->
+    <div class="grid md:grid-cols-3 gap-6">
+      {posts.map((post: any, i: number) => {
+        const data = post.data;
+        const date = new Date(data.pubDate).toLocaleDateString('tr-TR', {
+          year: 'numeric', month: 'short', day: 'numeric'
+        });
+
+        return (
+          <a
+            href={`/blog/${post.slug}`}
+            class="group bg-bg-card border border-bg-border rounded-lg p-5 card-hover block"
+            data-animate
+            data-animate-delay={String(i + 1)}
+          >
+            <!-- Tag -->
+            <div class="flex flex-wrap gap-2 mb-3">
+              {data.tags.slice(0, 2).map((tag: string, ti: number) => (
+                <span class={`font-mono text-xs ${tagColors[ti % tagColors.length]}`}>
+                  #{tag}
+                </span>
+              ))}
+            </div>
+
+            <!-- Title -->
+            <h3 class="font-display text-base font-semibold text-text-primary mb-2 group-hover:text-accent-cyan transition-colors leading-snug">
+              {data.title}
+            </h3>
+
+            <!-- Description -->
+            <p class="text-text-secondary text-sm leading-relaxed mb-5 line-clamp-3">
+              {data.description}
+            </p>
+
+            <!-- Footer -->
+            <div class="flex items-center justify-between font-mono text-xs text-text-muted border-t border-bg-border/50 pt-4">
+              <time>{date}</time>
+              {data.readingTime && <span>{data.readingTime} dk</span>}
+            </div>
+
+            <!-- Hover arrow -->
+            <div class="mt-3 text-accent-cyan text-sm font-mono opacity-0 group-hover:opacity-100 transition-opacity -translate-x-2 group-hover:translate-x-0 transition-transform">
+              okumaya devam et →
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- All posts link -->
+    <div class="mt-10 text-center" data-animate>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-2 px-6 py-3 border border-bg-border text-text-secondary font-mono text-sm rounded hover:border-accent-cyan/40 hover:text-accent-cyan transition-all group"
+      >
+        <span>Tüm yazılara git</span>
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </a>
+    </div>
+  </div>
+</section>
